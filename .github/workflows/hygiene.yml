@@ -1,0 +1,38 @@
+# Гигиена публичных файлов (RULES.md §4, §14–15, §17): обобщённые шаблоны, без конкретных значений.
+# Новая находка → красный запуск (известные — в .hygiene/baseline.txt, исключения — в .hygiene/allow.txt).
+# Отдельным шагом — только предупреждения по публичным README продуктов из STATE.md (анонимно, без секретов).
+name: hygiene
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 4 * * 1"   # понедельник 07:00 МСК
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tests
+        run: python3 tools/test_hygiene_scan.py
+
+      - name: Scan this repository
+        run: python3 tools/hygiene_scan.py
+
+      - name: Public product READMEs (warnings only)
+        if: always()
+        run: |
+          mkdir -p /tmp/readmes /tmp/noconf
+          for r in $(grep -oE 'github\.com/kartuznik/[A-Za-z0-9_.-]+' STATE.md | sed 's#.*/##' | sort -u) \
+                   $(grep -oE 'kartuznik\.github\.io/[A-Za-z0-9_.-]+' STATE.md | sed 's#.*/##' | sort -u); do
+            curl -sf -o "/tmp/readmes/$r.README.md" "https://raw.githubusercontent.com/kartuznik/$r/HEAD/README.md" \
+              || echo "README $r: не получен анонимно"
+          done
+          python3 tools/hygiene_scan.py --root /tmp/readmes --conf /tmp/noconf --warn-only
