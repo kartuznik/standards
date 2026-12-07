@@ -1,0 +1,34 @@
+# Статусы продуктов по STATE.md: «работает/запущен» у законсервированного продукта в файлах этого репо → красный.
+# Публичные README продуктов из STATE.md читаются анонимно — по ним только предупреждения. Секретов нет.
+name: status-lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "15 4 * * 1"   # понедельник 07:15 МСК
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tests
+        run: python3 tools/test_status_lint.py
+
+      - name: Fetch public product READMEs (anonymous)
+        run: |
+          mkdir -p /tmp/readmes
+          for r in $(grep -oE 'github\.com/kartuznik/[A-Za-z0-9_.-]+' STATE.md | sed 's#.*/##' | sort -u); do
+            curl -sf -o "/tmp/readmes/$r.README.md" "https://raw.githubusercontent.com/kartuznik/$r/HEAD/README.md" \
+              || echo "README $r: не получен анонимно"
+          done
+
+      - name: Lint
+        run: python3 tools/status_lint.py --readmes /tmp/readmes
