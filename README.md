@@ -5,3 +5,5 @@
 > Боевой хост выведен из эксплуатации 29.11.2026, ни один бот не запущен ни на каком хосте.
 
 Канон команды: [DOCS_CANON.md](DOCS_CANON.md) и [RULES.md](RULES.md).
+
+Безопасность и данные пользователей: [SECURITY.md](SECURITY.md). Сайты, магазины, поиск и медиа: [PUBLIC_PRODUCTS.md](PUBLIC_PRODUCTS.md).
