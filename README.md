@@ -7,3 +7,5 @@
 Канон команды: [DOCS_CANON.md](DOCS_CANON.md) и [RULES.md](RULES.md).
 
 Безопасность и данные пользователей: [SECURITY.md](SECURITY.md). Сайты, магазины, поиск и медиа: [PUBLIC_PRODUCTS.md](PUBLIC_PRODUCTS.md).
+
+Скилл для создания и проверки веб-интерфейсов: [unslop-ui](skills/unslop-ui/SKILL.md).

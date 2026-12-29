@@ -313,3 +313,5 @@
 Проверки доступности, форм, поиска, магазина и медиа собраны в [PUBLIC_PRODUCTS.md](PUBLIC_PRODUCTS.md) и применяются там, где указано в этом файле.
 
 Раздел подготовлен с учётом [Unslop](https://github.com/heydamir/unslop), автор Damir Sokolovsky / @heydamir, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ru). Идеи изложены своими словами и сокращены для нашей работы.
+
+Для создания и проверки экранов используй скилл [unslop-ui](skills/unslop-ui/SKILL.md).
